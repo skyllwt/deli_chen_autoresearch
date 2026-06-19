@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Paper Writing — Skill Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafbfc;
+  --surface: #ffffff;
+  --surface-2: #f4f5f7;
+  --border: #e1e4e8;
+  --border-dark: #d0d4da;
+  --text: #1b1f24;
+  --text-dim: #57606a;
+  --text-muted: #8b949e;
+  --accent: #c0392b;
+  --accent-light: #e74c3c;
+  --blue: #0969da;
+  --green: #1a7f37;
+  --purple: #8250df;
+  --orange: #bc4c00;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.7; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+
+/* Header */
+.page-header {
+  padding: 3rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+}
+.page-header .breadcrumb {
+  font-size: 0.82rem; color: var(--text-muted);
+  font-family: var(--font-mono); margin-bottom: 0.8rem;
+}
+.page-header h1 {
+  font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+.page-header .subtitle {
+  font-size: 1rem; color: var(--text-dim); max-width: 640px;
+}
+.page-header .meta-badges {
+  margin-top: 1rem; display: flex; gap: 0.6rem; flex-wrap: wrap;
+}
+.badge {
+  display: inline-block; padding: 0.2rem 0.6rem; border-radius: 12px;
+  font-size: 0.72rem; font-weight: 600; font-family: var(--font-mono);
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+.badge-red { background: #fef2f2; color: var(--accent); border: 1px solid #fecaca; }
+.badge-blue { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
+.badge-green { background: #f0fdf4; color: var(--green); border: 1px solid #bbf7d0; }
+.badge-purple { background: #faf5ff; color: var(--purple); border: 1px solid #e9d5ff; }
+
+/* Section headers */
+h2 {
+  font-size: 1.4rem; font-weight: 700; margin: 2.5rem 0 1rem;
+  padding-bottom: 0.5rem; border-bottom: 2px solid var(--border);
+}
+h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 0.8rem; }
+
+/* Skill cards */
+.skill-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.2rem; margin: 1.5rem 0;
+}
+@media (max-width: 700px) { .skill-grid { grid-template-columns: 1fr; } }
+
+.skill-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.5rem; transition: box-shadow 0.2s, border-color 0.2s;
+  position: relative; overflow: hidden;
+}
+.skill-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); border-color: var(--border-dark); }
+.skill-card .num {
+  position: absolute; top: 1rem; right: 1.2rem;
+  font-family: var(--font-mono); font-size: 2rem; font-weight: 700;
+  color: var(--surface-2); line-height: 1;
+}
+.skill-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.skill-card .desc { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.8rem; }
+.skill-card .io {
+  font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-muted);
+  background: var(--surface-2); padding: 0.5rem 0.8rem; border-radius: 4px;
+  margin-top: 0.8rem;
+}
+.skill-card .io strong { color: var(--text-dim); }
+.skill-card .toggle-btn {
+  display: inline-block; margin-top: 0.8rem; padding: 0.3rem 0.8rem;
+  font-size: 0.75rem; font-family: var(--font-mono); color: var(--blue);
+  border: 1px solid var(--border); border-radius: 4px; cursor: pointer;
+  background: none; transition: all 0.2s;
+}
+.skill-card .toggle-btn:hover { background: var(--surface-2); border-color: var(--blue); }
+.skill-card .detail {
+  display: none; margin-top: 1rem; padding-top: 1rem;
+  border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-dim);
+  line-height: 1.8;
+}
+.skill-card .detail.open { display: block; }
+.skill-card .detail h5 {
+  font-size: 0.8rem; font-weight: 600; color: var(--text);
+  margin: 0.8rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.03em;
+}
+.skill-card .detail h5:first-child { margin-top: 0; }
+.skill-card .detail ul { padding-left: 1.2rem; margin: 0.3rem 0; }
+.skill-card .detail li { margin: 0.2rem 0; }
+.skill-card .detail code {
+  font-family: var(--font-mono); font-size: 0.75rem;
+  background: var(--surface-2); padding: 1px 4px; border-radius: 3px;
+}
+.skill-card .detail table { font-size: 0.78rem; margin: 0.5rem 0; }
+.skill-card .detail td, .skill-card .detail th { padding: 0.3rem 0.6rem; }
+
+/* Flow diagram */
+.flow-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.5rem 2rem; margin: 1.5rem 0;
+  font-family: var(--font-mono); font-size: 0.82rem;
+  line-height: 1.9; overflow-x: auto; white-space: pre;
+  color: var(--text-dim);
+}
+.flow-box .highlight { color: var(--text); font-weight: 600; }
+.flow-box .accent { color: var(--accent); }
+.flow-box .blue { color: var(--blue); }
+.flow-box .green { color: var(--green); }
+.flow-box .purple { color: var(--purple); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; }
+th {
+  text-align: left; padding: 0.6rem 0.8rem;
+  background: var(--surface-2); border-bottom: 2px solid var(--border);
+  font-family: var(--font-mono); font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim);
+}
+td { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--border); }
+tr:hover td { background: rgba(0,0,0,0.015); }
+.td-accent { font-weight: 600; color: var(--accent); }
+.td-green { color: var(--green); font-weight: 500; }
+
+/* Gate section */
+.gate-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--blue); border-radius: 6px;
+  padding: 1.2rem 1.5rem; margin: 1rem 0;
+}
+.gate-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.6rem; }
+.gate-card ul { list-style: none; padding: 0; }
+.gate-card li {
+  font-size: 0.82rem; padding: 0.25rem 0; color: var(--text-dim);
+  padding-left: 1.2rem; position: relative;
+}
+.gate-card li::before {
+  content: ""; position: absolute; left: 0; top: 0.65rem;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--border-dark);
+}
+.gate-card.gate-green { border-left-color: var(--green); }
+.gate-card.gate-purple { border-left-color: var(--purple); }
+.gate-card.gate-orange { border-left-color: var(--orange); }
+.gate-card.gate-red { border-left-color: var(--accent); }
+
+/* Footer */
+footer {
+  margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid var(--border);
+  font-size: 0.82rem; color: var(--text-muted); text-align: center;
+}
+footer a { color: var(--accent); }
+
+/* Nav link */
+.nav-link {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 0.82rem; color: var(--text-dim); transition: all 0.2s;
+  text-decoration: none;
+}
+.nav-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="page-header">
+  <div class="breadcrumb"><a href="../paper.html">Papers</a> / Skill Group</div>
+  <h1>Scientific Paper Writing</h1>
+  <div class="subtitle">
+    Hierarchical skill group that orchestrates five sub-skills to autonomously produce
+    8.5/10 survey papers. Defines division of labor, phase routing, quality gates,
+    and iterative review loops.
+  </div>
+  <div class="meta-badges">
+    <span class="badge badge-red">5 Sub-skills</span>
+    <span class="badge badge-blue">4 Quality Gates</span>
+    <span class="badge badge-green">3 Papers Produced</span>
+    <span class="badge badge-purple">8.5/10 Avg Score</span>
+  </div>
+</div>
+
+<!-- Sub-skills -->
+<h2>Sub-skills</h2>
+
+<div class="skill-grid">
+  <div class="skill-card" id="sk1">
+    <span class="num">01</span>
+    <h4>Literature Survey</h4>
+    <div class="desc">4-stage pipeline: Recall &rarr; Score (LQS) &rarr; Classify (A/B/C/D) &rarr; Upgrade (arXiv&rarr;accepted).</div>
+    <div class="io"><strong>IN:</strong> topic + taxonomy keywords<br><strong>OUT:</strong> references.bib + citation_plan.jsonl</div>
+    <button class="toggle-btn" onclick="toggleDetail('sk1')">Show Details</button>
+    <div class="detail">
+      <h5>Stage 1: High-Recall Retrieval</h5>
+      <ul>
+        <li>20-30 keyword queries via <code>search.py -o "site:arxiv.org ..."</code></li>
+        <li>Each taxonomy cell: 3+ query variants (core terms, synonyms, method names)</li>
+        <li>Snowball: seed paper citation networks</li>
+        <li>Target: 200-500 raw candidates</li>
+      </ul>
+      <h5>Stage 2: LQS Multi-Dimensional Scoring</h5>
+      <table>
+        <tr><th>Dimension</th><th>Weight</th><th>Scoring</th></tr>
+        <tr><td>Recency</td><td>30%</td><td>6mo=10, 1yr=8, 2yr=5, 3yr=3</td></tr>
+        <tr><td>Citation Impact</td><td>25%</td><td>cites/mo: &ge;50=10, &ge;10=8, &ge;3=6</td></tr>
+        <tr><td>Venue</td><td>20%</td><td>Top-tier=10, Strong=7, Workshop=4</td></tr>
+        <tr><td>Institution</td><td>10%</td><td>Top lab=10, Top uni=9</td></tr>
+        <tr><td>Acceptance</td><td>15%</td><td>Accepted=10, Under review=5, None=3</td></tr>
+      </table>
+      <p>Thresholds: LQS&ge;7.0 must-cite, 5.0-7.0 conditional, &lt;5.0 drop</p>
+      <h5>Stage 3: Citation Depth Classification</h5>
+      <ul>
+        <li><strong>A-level</strong> (1-3 paragraphs): section protagonist, 3-5 per chapter</li>
+        <li><strong>B-level</strong> (2-5 sentences): important insight, 5-10 per chapter</li>
+        <li><strong>C-level</strong> (1 sentence): supporting evidence</li>
+        <li><strong>D-level</strong>: dropped, not cited</li>
+      </ul>
+      <h5>Stage 4: Venue Upgrade</h5>
+      <ul>
+        <li>Cross-check DBLP + OpenReview for acceptance status</li>
+        <li>arXiv with "Accepted at X" &rarr; <code>@inproceedings</code></li>
+        <li>Target: arXiv-only ratio &le; 60%</li>
+      </ul>
+      <h5>Verification</h5>
+      <ul>
+        <li>Every 20 citations: title match, author, year, venue check</li>
+        <li>Target: verification rate &ge;80%, hallucinated = 0</li>
+        <li>Year distribution: within-1yr &ge;40%, accepted &ge;30%</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="skill-card" id="sk2">
+    <span class="num">02</span>
+    <h4>Paper Structure &amp; Logic</h4>
+    <div class="desc">Chapter architecture, paragraph logic chains, taxonomy design, formal claims, hedge language, abstract-conclusion alignment.</div>
+    <div class="io"><strong>IN:</strong> bib + experiment findings<br><strong>OUT:</strong> sections/*.tex (full manuscript)</div>
+    <button class="toggle-btn" onclick="toggleDetail('sk2')">Show Details</button>
+    <div class="detail">
+      <h5>Chapter Architecture (Survey Standard)</h5>
+      <ul>
+        <li>&sect;1 Introduction: Hook &rarr; Gap &rarr; Contributions &rarr; Roadmap</li>
+        <li>&sect;2 Background: formal definitions, taxonomy overview</li>
+        <li>&sect;3-6 Core: one method family per chapter, with critical assessment</li>
+        <li>&sect;7 Benchmarks + Experiments</li>
+        <li>&sect;8 Future: specific open problems (Barrier + Attack vector)</li>
+        <li>&sect;9 Conclusion: numbered key findings (not repeat of abstract)</li>
+      </ul>
+      <h5>Paragraph Logic Patterns</h5>
+      <table>
+        <tr><th>Pattern</th><th>Structure</th><th>Use Case</th></tr>
+        <tr><td>Claim-Evidence-Implication</td><td>Assert &rarr; Data &rarr; So what</td><td>Main body</td></tr>
+        <tr><td>Compare-Contrast</td><td>A &rarr; B &rarr; Difference &rarr; Trade-off</td><td>Method comparison</td></tr>
+        <tr><td>Concession-Rebuttal</td><td>Admit strength &rarr; But limitation</td><td>Critical analysis</td></tr>
+        <tr><td>Funnel</td><td>Broad &rarr; Narrow &rarr; This paper</td><td>Introduction</td></tr>
+      </table>
+      <h5>Taxonomy Design</h5>
+      <ul>
+        <li>Multi-axis matrix (not flat list)</li>
+        <li>MECE: mutually exclusive, collectively exhaustive</li>
+        <li>Must have empty cells &rarr; gap analysis material</li>
+        <li>Spanning methods show taxonomy tension (good)</li>
+      </ul>
+      <h5>Formal Claims</h5>
+      <ul>
+        <li>Default: <code>Conjecture + Remark</code> (not Theorem)</li>
+        <li>Hedge ladder: demonstrates &gt; suggests &gt; may &gt; hypothesize</li>
+        <li>Rule: claim strength &le; evidence strength</li>
+      </ul>
+      <h5>Related Work Differentiation</h5>
+      <ul>
+        <li>Mandatory comparison table with existing surveys</li>
+        <li>"We're more recent" is NOT sufficient differentiation</li>
+        <li>Need structural novelty: new taxonomy, new angle, new experiment</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="skill-card" id="sk3">
+    <span class="num">03</span>
+    <h4>Experiment Design</h4>
+    <div class="desc">4-stage loop: Design (hypothesis) &rarr; Execute (API/GPU) &rarr; Iterate (adjust) &rarr; Report (structured JSON).</div>
+    <div class="io"><strong>IN:</strong> conjecture or gap<br><strong>OUT:</strong> results.json + experiment_summary.md</div>
+    <button class="toggle-btn" onclick="toggleDetail('sk3')">Show Details</button>
+    <div class="detail">
+      <h5>Stage 1: Design (Most Important)</h5>
+      <ul>
+        <li>Must answer: "which paper claim does this support?"</li>
+        <li>Experiment spec: hypothesis, independent/dependent vars, control vars, expected results</li>
+        <li>Statistical plan decided BEFORE running (no HARKing)</li>
+        <li>Principles: falsifiable, minimal first, pre-registered, has control</li>
+      </ul>
+      <h5>Stage 2: Execute</h5>
+      <table>
+        <tr><th>Path</th><th>Scale</th><th>Use Case</th></tr>
+        <tr><td>Path A: API</td><td>Hours, lightweight</td><td>Multi-model comparison, prompt ablation</td></tr>
+        <tr><td>Path B: GPU RL</td><td>Days, heavyweight</td><td>Agent training, reward shaping</td></tr>
+      </table>
+      <ul>
+        <li>API: 3-5 frontier models &times; 2-3 conditions &times; 15-25 tasks &times; 3 trials</li>
+        <li>GPU: cluster job submission + auto-monitoring loop</li>
+      </ul>
+      <h5>Stage 3: Iterate</h5>
+      <ul>
+        <li>Ceiling effect &rarr; increase difficulty</li>
+        <li>Floor effect &rarr; decrease difficulty or check for bugs</li>
+        <li>Not significant &rarr; increase trials or change hypothesis</li>
+        <li>Surprise finding &rarr; design follow-up</li>
+        <li>Max 5 iterations, then accept best result</li>
+      </ul>
+      <h5>Stage 4: Report (Data Only)</h5>
+      <ul>
+        <li>Output: <code>results.json</code> (schema: config + results + statistics + findings)</li>
+        <li>Output: <code>experiment_summary.md</code> (purpose, results, limitations)</li>
+        <li><strong>Does NOT</strong> produce LaTeX tables or figures &mdash; that's the Figures skill's job</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="skill-card" id="sk4">
+    <span class="num">04</span>
+    <h4>Academic Figures &amp; Tables</h4>
+    <div class="desc">High information-density tables and vector figures. Presentation layer for all data in the paper.</div>
+    <div class="io"><strong>IN:</strong> results.json + section placeholders<br><strong>OUT:</strong> figures/*.pdf + tables/*.tex</div>
+    <button class="toggle-btn" onclick="toggleDetail('sk4')">Show Details</button>
+    <div class="detail">
+      <h5>Table Types</h5>
+      <table>
+        <tr><th>Type</th><th>Use</th><th>Info Density</th></tr>
+        <tr><td>Comparison Matrix</td><td>Methods &times; features</td><td>Very high</td></tr>
+        <tr><td>Benchmark Table</td><td>Models &times; metrics</td><td>High</td></tr>
+        <tr><td>Ablation Table</td><td>Conditions &times; results</td><td>High</td></tr>
+        <tr><td>Taxonomy Table</td><td>Classification visualization</td><td>Medium</td></tr>
+        <tr><td>Meta-analysis</td><td>Aggregated cross-paper data</td><td>Very high</td></tr>
+      </table>
+      <h5>Table Rules</h5>
+      <ul>
+        <li>No vertical lines &mdash; booktabs three-line style only</li>
+        <li>Alternating row color: <code>\rowcolor{gray!6}</code></li>
+        <li>Bold best results in each column</li>
+        <li>All experimental data: mean &plusmn; std</li>
+        <li>Caption must contain key finding, not just description</li>
+      </ul>
+      <h5>Figure Types &amp; Tools</h5>
+      <ul>
+        <li>Data-driven (curves, bars, heatmaps): <code>matplotlib &rarr; PDF</code></li>
+        <li>Architecture/flow diagrams: TikZ or SVG&rarr;PDF</li>
+        <li>Simple schematics: PIL &rarr; PNG (acceptable per reviewer feedback)</li>
+        <li>Priority: TikZ &gt; matplotlib PDF &gt; SVG&rarr;PDF &gt; PIL PNG</li>
+      </ul>
+      <h5>Quality Checklist</h5>
+      <ul>
+        <li>Vector format (PDF) preferred, PNG &ge; 300 DPI</li>
+        <li>Font size &ge; 10pt after scaling</li>
+        <li>Academic palette: blue #2196F3, red #F44336, green #4CAF50, orange #FF9800</li>
+        <li>All axes labeled, all lines have legend</li>
+        <li>Light grid (alpha=0.3) for readability</li>
+        <li>Self-contained: understandable without reading main text</li>
+      </ul>
+      <h5>Quantity Targets</h5>
+      <ul>
+        <li>Full survey (50+ pages): &ge;10 tables, &ge;6 figures</li>
+        <li>Short survey (30 pages): &ge;5 tables, &ge;3 figures</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="skill-card" style="border-left: 3px solid var(--accent); margin-top: 0.5rem;" id="sk5">
+  <span class="num">05</span>
+  <h4>Peer Review Simulation</h4>
+  <div class="desc">Multi-persona scoring that <strong>drives the iteration loop</strong> by routing weaknesses back to sub-skills #1-4.</div>
+  <div class="io"><strong>IN:</strong> compiled PDF<br><strong>OUT:</strong> score + weakness list &rarr; routed to corresponding sub-skill</div>
+  <button class="toggle-btn" onclick="toggleDetail('sk5')">Show Details</button>
+  <div class="detail">
+    <h5>Reviewer Personas (3-5 per round)</h5>
+    <table>
+      <tr><th>Persona</th><th>Focus</th><th>Scoring Weight</th></tr>
+      <tr><td>R1 Experimentalist</td><td>Statistical rigor, baselines, replication</td><td>Experimental 30%</td></tr>
+      <tr><td>R2 Theorist</td><td>Formal definitions, proofs, MECE taxonomy</td><td>Technical depth 35%</td></tr>
+      <tr><td>R3 Perfectionist</td><td>Writing quality, figures, formatting</td><td>Clarity 30%</td></tr>
+      <tr><td>R4 Synthesizer</td><td>Cross-cutting analysis, gap identification</td><td>Novelty 25%</td></tr>
+      <tr><td>R5 Newcomer</td><td>Accessibility, definitions, examples</td><td>Clarity 35%</td></tr>
+    </table>
+    <h5>Scoring Protocol</h5>
+    <ul>
+      <li>Each reviewer scores independently (no anchoring)</li>
+      <li>Final score = median of all reviewers</li>
+      <li>Dimensions: Novelty, Comprehensiveness, Clarity, Technical Depth, Experimental Validation</li>
+      <li>Calibration: 6.0=workshop, 7.0=main conference, 8.0=Strong Accept (top 20%), 9.0=Oral</li>
+    </ul>
+    <h5>Anti-Inflation Rules</h5>
+    <ul>
+      <li>First round score capped at 7.0 (every paper has room to improve)</li>
+      <li>Max +1.5 per round</li>
+      <li>At least 1 "unresolved" weakness must remain</li>
+      <li>Different LLM model for at least 1 reviewer per round (diversity)</li>
+    </ul>
+    <h5>Output Format</h5>
+    <ul>
+      <li>Overall score + per-dimension scores</li>
+      <li>3-5 Strengths, 3-5 Weaknesses (prioritized Major/Minor)</li>
+      <li>Concrete suggestions (actionable)</li>
+      <li>Recommendation: Accept / Weak Accept / Borderline / Reject</li>
+      <li>Regression check: are previously-fixed weaknesses still fixed?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Workflow -->
+<h2>Workflow &amp; Phase Routing</h2>
+
+<div class="flow-box"><span class="highlight">Phase 0: Topic Selection</span> (before pipeline starts)
+  3-question test: <span class="blue">Scope?</span> <span class="blue">Angle?</span> <span class="blue">Audience?</span>
+
+<span class="highlight">Phase 1: Draft</span> (Iter 1-6, target: 6.0/10)
+  Iter 1  <span class="purple">[Structure]</span>  skeleton + &sect;1-2 + compile
+  Iter 2  <span class="blue">[Literature]</span> Stage 1-2: recall + LQS scoring
+  Iter 3  <span class="purple">[Structure]</span>  &sect;3-6 core   <span class="green">||</span>  <span class="orange">[Figures]</span> 2+ figures
+  Iter 4  <span class="blue">[Literature]</span> Stage 3-4   <span class="green">||</span>  <span class="purple">[Structure]</span> &sect;7-8
+  Iter 5  verify citations &rarr; compile &rarr; <span class="accent">[Review]</span> first score
+  Iter 6  route fixes &rarr; compile
+
+<span class="highlight">Phase 2: Deep Improvement</span> (Iter 7-9, target: 7.5-8.0)
+  Iter 7  <span class="green">[Experiment]</span> design + execute
+  Iter 8  <span class="orange">[Figures]</span> present results  +  <span class="purple">[Structure]</span> integrate
+  Iter 9  compile &rarr; <span class="accent">[Review]</span> &rarr; route fixes
+
+<span class="highlight">Phase 3: Sprint</span> (Iter 10+, target: 8.5+)
+  Loop: <span class="accent">[Review]</span> &rarr; weakness routing &rarr; fix &rarr; compile &rarr; <span class="accent">[Review]</span>
+  Stop:  score &ge; 8.5  OR  &Delta; &le; 0.3 for 2 rounds  OR  iter &gt; 12</div>
+
+<!-- Routing Table -->
+<h2>Weakness Routing Table</h2>
+<p style="font-size:0.85rem; color:var(--text-dim); margin-bottom:1rem;">When peer review identifies a weakness, it routes to the responsible sub-skill:</p>
+
+<table>
+  <thead>
+    <tr><th>Reviewer Weakness</th><th>Route To</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>"Citation coverage insufficient"</td><td class="td-accent">Literature</td><td>Stage 1-2 targeted search</td></tr>
+    <tr><td>"Too many arXiv-only refs"</td><td class="td-accent">Literature</td><td>Stage 4 upgrade via DBLP</td></tr>
+    <tr><td>"Missing recent papers"</td><td class="td-accent">Literature</td><td>2025-2026 focused search</td></tr>
+    <tr><td>"Structure unclear"</td><td class="td-accent">Structure</td><td>Reorganize + add transitions</td></tr>
+    <tr><td>"Analysis lacks depth"</td><td class="td-accent">Structure</td><td>Add Critical Assessment</td></tr>
+    <tr><td>"Taxonomy not novel"</td><td class="td-accent">Structure</td><td>Redesign multi-axis</td></tr>
+    <tr><td>"Claims too strong"</td><td class="td-accent">Structure</td><td>Hedge language downgrade</td></tr>
+    <tr><td>"No experiments"</td><td class="td-accent">Experiment</td><td>Design pilot study</td></tr>
+    <tr><td>"Experiment not rigorous"</td><td class="td-accent">Experiment</td><td>Add trials / ablation</td></tr>
+    <tr><td>"Tables incomparable"</td><td class="td-accent">Figures</td><td>Regroup + add &Delta; column</td></tr>
+    <tr><td>"Missing visualizations"</td><td class="td-accent">Figures</td><td>Add figure</td></tr>
+    <tr><td>"No error bars"</td><td class="td-accent">Figures</td><td>Add &plusmn; std</td></tr>
+  </tbody>
+</table>
+
+<!-- Quality Gates -->
+<h2>Quality Gates</h2>
+<p style="font-size:0.85rem; color:var(--text-dim); margin-bottom:1rem;">Each sub-skill output must pass its gate before integration. Gates 1&amp;2 can run in parallel; Gate 5 is blocking.</p>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+  <div class="gate-card">
+    <h4>Gate 1: Literature</h4>
+    <ul>
+      <li>Citations &ge; 80 (draft) / &ge; pages&times;3 (final)</li>
+      <li>Within 1yr &ge; 40%</li>
+      <li>Accepted &ge; 30%</li>
+      <li>arXiv-only &le; 60%</li>
+      <li>Verification rate &ge; 80%</li>
+      <li>Every taxonomy cell &ge; 2 A/B refs</li>
+    </ul>
+  </div>
+  <div class="gate-card gate-green">
+    <h4>Gate 2: Experiment</h4>
+    <ul>
+      <li>Clear hypothesis pre-registered</li>
+      <li>Statistical test reported (p or CI)</li>
+      <li>&ge; 3 trials with std</li>
+      <li>No ceiling/floor effect</li>
+      <li>Links to specific paper claim</li>
+      <li>(Bonus) Surprise finding</li>
+    </ul>
+  </div>
+  <div class="gate-card gate-purple">
+    <h4>Gate 3: Structure</h4>
+    <ul>
+      <li>Compiles with 0 errors &amp; 0 undefined refs</li>
+      <li>Every .tex file &le; 300 lines</li>
+      <li>Abstract-conclusion alignment</li>
+      <li>Inter-section transitions present</li>
+      <li>Critical assessment in core sections</li>
+      <li>&ge; 1 formal claim (conjecture/observation)</li>
+      <li>Terminology consistent throughout</li>
+    </ul>
+  </div>
+  <div class="gate-card gate-orange">
+    <h4>Gate 4: Figures &amp; Tables</h4>
+    <ul>
+      <li>Tables &ge; 10, Figures &ge; 6 (full survey)</li>
+      <li>booktabs format, no vertical lines</li>
+      <li>Each carries a non-trivial insight</li>
+      <li>Captions contain conclusion, not just description</li>
+      <li>Every figure/table referenced in text</li>
+      <li>Experimental data has mean &plusmn; std</li>
+    </ul>
+  </div>
+</div>
+
+<div class="gate-card gate-red" style="margin-top:1rem;">
+  <h4>Gate 5: Final Review (Blocking)</h4>
+  <ul>
+    <li>All Gates 1-4 passed</li>
+    <li>PDF compiles cleanly</li>
+    <li>Peer review score &ge; target (6.0/7.0/8.0/8.5 by phase)</li>
+    <li>No regression: previously fixed weaknesses remain fixed</li>
+    <li>Version bumped and snapshot saved</li>
+  </ul>
+</div>
+
+<!-- Score Progression -->
+<h2>Score Progression (Validated Path)</h2>
+<table>
+  <thead>
+    <tr><th>Score</th><th>Requirements Beyond Previous</th><th>Typical Additions</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="td-green">6.0</td><td>Complete draft, 80+ refs, compiles</td><td>Full 8 sections + basic tables</td></tr>
+    <tr><td class="td-green">7.0</td><td>+ logical transitions, quantitative data, gap analysis</td><td>Formal conjecture + grouped tables</td></tr>
+    <tr><td class="td-green">8.0</td><td>+ original experiment, critical assessment, 150+ refs</td><td>Multi-model pilot study + vector figures</td></tr>
+    <tr><td class="td-green">8.5</td><td>+ cross-validation, meta-analysis, key takeaways, proof sketch</td><td>Cross-benchmark table + deeper theory</td></tr>
+  </tbody>
+</table>
+
+<!-- Production Data -->
+<h2>Production Statistics</h2>
+<table>
+  <thead>
+    <tr><th>Sub-skill</th><th>% of Time</th><th>Score Contribution</th><th>Key Output</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Literature Survey</td><td>20%</td><td>Foundation (without: &le;6.0)</td><td>941 total citations across 3 papers</td></tr>
+    <tr><td>Structure &amp; Logic</td><td>35%</td><td>Main driver (6.0&rarr;7.5)</td><td>190 pages of manuscript</td></tr>
+    <tr><td>Experiment Design</td><td>20%</td><td>+1.0~1.5 points</td><td>3,300+ API calls, 9 models evaluated</td></tr>
+    <tr><td>Figures &amp; Tables</td><td>10%</td><td>+0.5~1.0 points</td><td>59+ tables, 26+ figures</td></tr>
+    <tr><td>Review + Integration</td><td>15%</td><td>Drives iteration</td><td>14 review rounds total</td></tr>
+  </tbody>
+</table>
+
+<!-- Navigation -->
+<h2 style="border:none; margin-bottom:0.8rem;">Related Pages</h2>
+<div style="display:flex; gap:1rem; flex-wrap:wrap;">
+  <a href="../paper.html" class="nav-link">&larr; Papers &amp; PDFs</a>
+</div>
+
+</div>
+
+<footer>
+  <p>Deli AutoResearch &mdash; Scientific Paper Writing Skill Group v2.0 &nbsp;|&nbsp; June 2026</p>
+  <p style="margin-top:0.3rem;">Source: <code style="font-size:0.75rem;">docs/scientific_paper_writing_skill.md</code></p>
+</footer>
+
+<script>
+function toggleDetail(cardId) {
+  const card = document.getElementById(cardId);
+  const detail = card.querySelector('.detail');
+  const btn = card.querySelector('.toggle-btn');
+  if (detail.classList.contains('open')) {
+    detail.classList.remove('open');
+    btn.textContent = 'Show Details';
+  } else {
+    detail.classList.add('open');
+    btn.textContent = 'Hide Details';
+  }
+}
+</script>
+</body>
+</html>
